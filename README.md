@@ -12,7 +12,7 @@ Read the PHP SDK guide at [qubrics.com/docs/sdks/php](https://qubrics.com/docs/s
 
 - PHP 8.2 or newer.
 - Composer.
-- A team-scoped API key with the `smx_root_` prefix. Alternatively, use a REST OAuth access token with the required scopes.
+- A team-scoped API key with the `smx_int_` prefix, or an older `smx_root_` key. Alternatively, use a REST OAuth access token with the required scopes.
 
 ## Installation
 
@@ -21,7 +21,7 @@ Run this command only after
 Until then, retain your existing Composer constraint.
 
 ```bash
-composer require qubrics/management:^3.0
+composer require qubrics/management:^4.0
 ```
 
 Before upgrading from 2.x, read the [PHP 3.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING-3.0.md) for Composer package and PHP namespace changes, provider-list response types, webhook fixtures, and removed model aliases. If you use 1.x, apply the [PHP 2.0 migration guide](https://github.com/qubrics/qubrics-sdk/blob/main/packages/php/UPGRADING.md) first.
@@ -79,8 +79,8 @@ Nonempty Qubrics values take precedence over `SENDMUX_API_KEY` and
 
 ## Features
 
-- Validates `smx_root_` API keys before configuring the client.
-- Uses `https://app.qubrics.com/api/v1` by default.
+- Validates `smx_int_` and older `smx_root_` API keys before configuring the client.
+- Uses `https://api.qubrics.com/v1` by default.
 - Adds retry and rate-limit backoff behaviour through `qubrics/core`.
 - Covers domains, sending accounts, mailboxes, filters, webhooks, logs, metrics, and billing data.
 - Includes generated models for Management API requests and responses.

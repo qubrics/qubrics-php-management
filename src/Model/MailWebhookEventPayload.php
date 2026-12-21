@@ -240,6 +240,8 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     public const TYPE_MESSAGE_DELIVERY_DELAYED = 'message.delivery_delayed';
     public const TYPE_MESSAGE_RECEIVED = 'message.received';
     public const TYPE_MESSAGE_RECEIVED_SPAM = 'message.received.spam';
+    public const TYPE_MAILBOX_CHANGED = 'mailbox.changed';
+    public const TYPE_MESSAGE_SENT = 'message.sent';
     public const TYPE_SENDMUX_TEST = 'sendmux.test';
     public const TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
@@ -258,6 +260,8 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
             self::TYPE_MESSAGE_DELIVERY_DELAYED,
             self::TYPE_MESSAGE_RECEIVED,
             self::TYPE_MESSAGE_RECEIVED_SPAM,
+            self::TYPE_MAILBOX_CHANGED,
+            self::TYPE_MESSAGE_SENT,
             self::TYPE_SENDMUX_TEST,
             self::TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
@@ -385,7 +389,7 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets id
      *
-     * @param string $id Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and X-Sendmux-Event-Id headers.
+     * @param string $id Stable per-event identifier. Also sent in the X-Qubrics-Event-Id and webhook-id headers.
      *
      * @return $this
      */
@@ -466,7 +470,7 @@ class MailWebhookEventPayload implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets type
      *
-     * @param string $type Dotted event type. Same value as the X-Qubrics-Event-Type and X-Sendmux-Event-Type headers.
+     * @param string $type Dotted event type. Same value as the X-Qubrics-Event-Type header.
      *
      * @return $this
      */

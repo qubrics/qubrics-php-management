@@ -33,7 +33,7 @@ $expect(InstalledVersions::isInstalled('qubrics/management'), 'Composer must ins
 $api = ClientFactory::createConnectionApi('smx_root_example');
 $request = $api->managementGetConnectionRequest();
 $expect(
-    (string) $request->getUri() === 'https://app.qubrics.com/api/v1/me',
+    (string) $request->getUri() === 'https://api.qubrics.com/v1/me',
     'Connection request uses the Qubrics host'
 );
 $expect(
@@ -41,11 +41,11 @@ $expect(
     'Root key authentication remains compatible'
 );
 $expect(
-    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/3.0.0/PHP',
+    $request->getHeaderLine('User-Agent') === 'OpenAPI-Generator/4.0.0/PHP',
     'User agent identifies the package version'
 );
 $expect(
-    (new Configuration())->getHostSettings()[0]['url'] === 'https://app.qubrics.com/api/v1',
+    (new Configuration())->getHostSettings()[0]['url'] === 'https://api.qubrics.com/v1',
     'Server defaults use the Qubrics host'
 );
 
@@ -55,7 +55,7 @@ $expect(
     'Explicit hosts remain supported'
 );
 $oauth = ClientFactory::createConnectionApiWithAccessToken('oauth-token');
-$expect($oauth->getConfig()->getHost() === 'https://app.qubrics.com/api/v1', 'OAuth factories use the Qubrics host');
+$expect($oauth->getConfig()->getHost() === 'https://api.qubrics.com/v1', 'OAuth factories use the Qubrics host');
 
 try {
     ClientFactory::createConnectionApi('smx_mbx_example');
